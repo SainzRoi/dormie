@@ -57,7 +57,7 @@ export function Task({ task, me, open, readOnly = false, highlighted = false, da
   );
 }
 
-export function Assignments({ data, me, week, onWeek, write, open }) {
+export function Assignments({ data, me, week, onWeek, write, open, refresh}) {
   const [mine, setMine] = useState(false);
   const [selectedDay, setSelectedDay] = useState(null);
   const [confirm, setConfirm] = useState(null);
@@ -139,6 +139,8 @@ export function Assignments({ data, me, week, onWeek, write, open }) {
               });
               setResult({ ...generated, week });
               setConfirm(null);
+
+              if (refresh) refresh();
             }}
           >
             <p>

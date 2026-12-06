@@ -353,6 +353,7 @@ function App() {
         onWeek={setWeek}
         write={write}
         open={open}
+        refresh={retry}
       />
     );
   } else if (page === "delegations" && delegations?.data) {
